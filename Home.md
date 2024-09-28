@@ -1,11 +1,15 @@
-# Support list
+# Support List
 
 This updated version of MAME 2000 grabs the low-hanging fruits from the Neo Geo tree. It adds support all parent ROMs that can be run with around 64 MiB of available ROM memory and require no other new code, e.g. decryption or new input. This targets cheap devices known as SF2000 or GB300, to which the FPS numbers refer. You need a mod called multicore on these devices. The SF2000 also has FBNeo by default which also performs much better, but cannot run a few ROMs (in any version or any way), including Metal Slug 4 and Sengoku 3. If you want to play these games, you must use this mod.
 
 With the exception of the decrypted ROMs and a few other exceptions, derived ROMs weren't added yet.
 
+Remember you need `neogeo.zip` ROM for MAME 2000 in addition to your game ROM. Also note that there is no progress indicator on SF2000 and GB300 and the largest games may take one minute to load, especially with the crappy stock card.
+
 
 ## M2K Games
+
+_(For the games in this section, use MAME 2000 (aka MAME 0.37b5) ROM sets. I suggest you use non-merged sets.)_
 
 ### Optimized ROM Load Order
 These games are available in the normal MAME 2000, but this mod loads the CROM early. This reduces memory usage so they work with less than 64 MiB of ROM memory:
@@ -26,11 +30,13 @@ These drivers were disabled in the normal MAME 2000, but I found they were worki
 
 ## Newly-Added Games
 
+_(For the games in this section, use FBNeo ROM sets. I suggest you use non-merged sets. Sets from the third list in this section are hard to find.)_
+
 Important: Filenames inside the ZIP matter, as does the name of the ZIP. Use unmerged ROM sets for current versions of FBNeo.
 
 | Year | Romset        | Parent     | Company         | Name                       | Avg FPS | Remarks |
 | ---- | ------------- | ---------- | --------------- | -------------------------- | ------: | ------- |
-| 2022 | `19yy`        | /          | (hack)          | 19YY                            | 35 | `19yyo` does not work |
+| 2022 | `19yy`        | /          | (hack)          | 19YY                            | 35 | Couldn't get `19yyo` to work
 | 2021 | `abyssali`    | /          | Kako Eimon      | Abyssal Infants                 | 40 | 
 | 1991 | `alpham2p`    | `alpha2m`  | SNK             | Alpha Mission II (prototype)    | 50 | proto of a `m2k` game; added just to test `GFX_LOAD_QUAD`
 | 2023 | `amazoneo`    | /          | IQ_232          | Soldier Girl Amazon Neo         | 45 | rotated 270°, but `m2k`'s rotation feature is too bugged
@@ -72,7 +78,8 @@ Important: Filenames inside the ZIP matter, as does the name of the ZIP. Use unm
 | 1996 | `zintrckb`    | /          | (bootleg)       | Zintrick / Oshidashi Zentrix    | 45 | 
 
 ### Decrypted ROMs
-Normally-encrypted ROMs whose unencrypted variants are widely available in rom collections and working with ~63.1 MiB RAM:
+
+This is a list of supported normally-encrypted ROMs whose unencrypted variants are widely available in FBNeo rom collections and working with ~63.1 MiB RAM:
 | Year | Romset | Parent | Company | Name | Avg FPS | Remarks |
 | ---- | ------ | ------ | ------- | ---- | ------: | ------- |
 | 2000 | `bangbead` | `bangbedp` | Visco | Bang Bead (prototype?) | 50 | Assuming the original is a massive overdump
@@ -80,16 +87,22 @@ Normally-encrypted ROMs whose unencrypted variants are widely available in rom c
 | 2000 | `nitdbl`   | `nitd` | Eleven / Gavaking | Nightmare in the Dark (bootleg) | 45 | 
 | 2001 | `sengk3fd` | `sengoku3` | Noise Factory / SNK | Sengoku 3 (Fully Decrypted) | 50 | 
 
-To make `mslug4fd` work despite the 64 MiB RAM constraint, it omits a tiny section at the end of CROM 5 and 6 which – other than in `rbff2` – I believe is not used. Same applies to `preisl2n` (where it is BTW is not the reason for its palette glitches). `mslug4fd` and `preisl2n` also load CROM early.
+To make `mslug4fd` work despite the 64 MiB RAM constraint, it omits a tiny section at the end of CROM 5 and 6 which – other than in `rbff2` – I believe is not used. Same applies to `preisl2n` (where it is BTW is not the reason for its palette glitches, as it also glitches if you fully load the CROM but omit the VROM). `mslug4fd` and `preisl2n` also load CROM early.
 
-Unencrypted versions of a few encrypted ROMs do not usually appear in ROM collections. HBMAME collections have these in subfolders in merged sets, but this requires manual repackaging of the ZIPs due to MAME 2000's inability to process files in subfolders. After doing this, zupapa is the only one of the four sets (plus bangbead) that works, likely because the lack of decrypted s1, so I decided to use other sources for the unencrypted ROMs. Other than for the ones above, you need to original encrypted ROMs (for FBNeo), too.
-| Year | Romset | Parent | Company | Name | Avg FPS | Remarks |
-| ---- | ------ | ------ | ------- | ---- | ------: | ------- |
-| 1999 | `ganryun` | `ganryu` | Visco | Ganryu / Musashi Ganryuki (Decrypted) | 50 | 
-| 1999 | `preisl2n` | `preisle2` | Yumekobo / Saurus | Prehistoric Isle 2 (Decrypted) | 50 | Palette partially glitches quite often
-| 1999 | `zupapan` | `zupapa` | SNK | Zupapa! (Decrypted) | 45 | 
+Unencrypted versions of a few encrypted ROMs do not usually appear in ROM collections. HBMAME collections have these in subfolders in merged sets, but this requires manual repackaging of the ZIPs due to MAME 2000's inability to process files in subfolders. After doing this, zupapa is the only one of the four sets (plus bangbead) that works, likely because the lack of decrypted s1, so I decided to use other sources for the unencrypted ROMs. Other than for the ones in the previous list, you need to original encrypted ROMs (for FBNeo), too.
 
-Demos
+| Year | Romset     | Parent     | Company           | Name                             | Avg FPS | Remarks |
+| ---- | ---------- | ---------- | ----------------- | -------------------------------- | ------: | ------- |
+| 1999 | `ganryun`  | `ganryu`   | Visco             | Ganryu / Musashi Ganryuki (Decrypted) | 50 | 
+| 1999 | `preisl2n` | `preisle2` | Yumekobo / Saurus | Prehistoric Isle 2 (Decrypted)   |      50 | Palette partially glitches quite often
+| 1999 | `zupapan`  | `zupapa`   | SNK               | Zupapa! (Decrypted)              |      45 | 
+
+The following files are required inside these sets (in addition to the FBNeo set given in the _Parent_ column):
+- `ganryun.zip`: `gann_c1.rom`, `gann_c2.rom`, `gann_s1.rom`
+- `preisl2n.zip`: `pi2n_c1.rom` to `pi2n_c6.rom`, `pi2n_s1.rom`
+- `zupapan.zip`: `zupan_c1.rom`, `zupan_c2.rom`, `zupan_s1.rom`
+
+### Demos
 | Year | Romset | Parent | Company | Name | Remarks |
 | ---- | ------ | ------ | ------- | ---- | ------- |
 | | `neo2500` | / |  |  | 
