@@ -127,8 +127,8 @@ Tests
 ## M2K Games
 Games from MAME 2000 that require more than ~63.1 MiB of RAM during load even after optimization:
 (allocated RAM to this point plus total size of the file that is being extracted, even if that file is not used in full)
-| Year | Romset | Parent | Company | Name | Avg FPS | Remarks |
-| ---- | ------ | ------ | ------- | ---- | ------: | ------- |
+| Year | Romset | Parent | Company | Name | Memory | Remarks |
+| ---- | ------ | ------ | ------- | ---- | -----: | ------- |
 | | `shocktr2` | / |  |  | 64 MiB | 
 | | `rbff2` | / |  |  | 66 MiB | 
 | | `lastbld2` | / |  |  | 69 MiB | 
@@ -138,10 +138,10 @@ Estimated RAM is under the condition that one reduces RAM allocation to ROM that
 `rbff2` would have worked without the small amount of data at the and of `c5`/`c6`, but that turned out to be the background.
 Except for `kof98`, you could probably load these without audio, but that requires changing the source code.
 
-## Not Enough Memory
+## Test Drivers
 These are MAME 2000 test drivers that require more than ~63.1 MiB of RAM during load:
-| Year | Romset | Parent | Company | Name | Avg FPS | Remarks |
-| ---- | ------ | ------ | ------- | ---- | ------: | ------- |
+| Year | Romset | Parent | Company | Name | Memory | Remarks |
+| ---- | ------ | ------ | ------- | ---- | -----: | ------- |
 | | `garou` | / |  |  | ~90 MiB | 
 | | `mslugx` | / |  |  | 67 MiB | 
 | | `kof99` | / |  |  | ~96 MiB | 
@@ -152,16 +152,17 @@ You could run `mslugx` without VROM. However, this can only be done by recompili
 Games that simply didn't work after many attempts to make them work:
 - `beast` (no input, but video perfectly fine - I now believe this is a demo and not supposed to have input, so I disabled it for no reason)
 - `cabalng` (long wait on initial red screen, no logo, glitched tiles)
-- `dragonsh (long wait on initial red screen, no logo, glitched tiles)
-- `jockeygp (no video and just a permanent horrible sound, not matter what decrypted version)
-- `moshougi (too many palette glitches on sprites, use mosyougi instead)
-- `nblktiger (no video after glitched NG logo, audio works, probably no input either)
-- `nsmb (bright blue screen after glitched NG logo, audio works, probably no input either)
-- `pnyaa (too many palette glitches on sprites, no matter if cat or dog SRAM)
-- `sbp
-- `vliner (at least 7.0a, just shows "SRAM ERROR")
+- `dragonsh` (long wait on initial red screen, no logo, glitched tiles)
+- `jockeygp` (no video and just a permanent horrible sound, not matter what decrypted version)
+- `moshougi` (too many palette glitches on sprites, use mosyougi instead)
+- `nblktiger` (no video after glitched NG logo, audio works, probably no input either)
+- `nsmb` (bright blue screen after glitched NG logo, audio works, probably no input either)
+- `pnyaa` (too many palette glitches on sprites, no matter if cat or dog SRAM)
+- `sbp`
+- `vliner` (at least 7.0a, just shows "SRAM ERROR")
 - `cndi`, `ducki`, `dwi`, `ghostbi`, `robocopi`, `spidermi`, `tmnti` (FMV demos, don't get past boot animation supposedly because of region)
-Plus the following games that are simply too large:
+
+Plus the following games that are too large for 63.1 MiB of ROM memory:
 - `badapple` (homebrew tech demo)
 - `cphd` (homebrew demo)
 - `kf2k3pcb` (probably there's no decrypted set anyway)
@@ -181,6 +182,8 @@ Plus the following games that are simply too large:
 - `svcpcb` (probably there's no decrypted set anyway)
 
 No in-depth analysis of their size has been conducted, even though it might help: `bangbedp` is claimed to actually be identical (and not just a prototype) to the way larger `bangbead` (CROM is 6M vs. 16M), meaning the latter is a massive overdump.
+
+The devices this mod targets come with a stock FBNeo emulator which – with [some help](https://github.com/nummacway/gb300-sf2000-tool/releases/) – can run some or all variants of the sets in the two lists above, except for `badapple`, `dragonsh`, `sbp`, `vliner`, JAMMA PCBs (MAME does not consider them clones, but you are free to do so) and the FMV demos.
 
 
 # Added Duplicates (Aliases)
